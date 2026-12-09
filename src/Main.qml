@@ -426,6 +426,7 @@ ApplicationWindow {
     Shortcut { sequences: win.bindings.keys.fullscreen; onActivated: win.toggleFullscreen() }
     Shortcut {
         sequences: win.bindings.keys.back
+        enabled: !infoCard.visible && !help.visible
         onActivated: {
             if (win.mediaGrid)
                 win.mediaGrid.closed()
@@ -973,12 +974,13 @@ ApplicationWindow {
         height: Math.min(win.height - 40, infoColumn.implicitHeight + 40)
         modal: true
         focus: true
+        closePolicy: Popup.CloseOnPressOutside
         // Darkened behind, as a player's picture should be, not washed out.
         Overlay.modal: Rectangle { color: Qt.rgba(0, 0, 0, 0.55) }
         padding: 20
-        // A modal popup holds the window's keys, so its own keys close it and
-        // quit while it is open.
+        // Modal popups handle Back locally, including when Escape is remapped.
         Shortcut { sequences: win.bindings.keys.info; enabled: infoCard.opened; onActivated: infoCard.close() }
+        Shortcut { sequences: win.bindings.keys.back; enabled: infoCard.opened; onActivated: infoCard.close() }
         Shortcut { sequences: win.bindings.keys.quit; enabled: infoCard.opened; onActivated: win.close() }
         background: Rectangle {
             color: Qt.rgba(theme.background.r, theme.background.g, theme.background.b, 0.95)
@@ -1054,10 +1056,12 @@ ApplicationWindow {
         height: Math.min(win.height - 40, helpGrid.implicitHeight + 48)
         modal: true
         focus: true
+        closePolicy: Popup.CloseOnPressOutside
         // Darkened behind, as a player's picture should be, not washed out.
         Overlay.modal: Rectangle { color: Qt.rgba(0, 0, 0, 0.55) }
         padding: 24
         Shortcut { sequences: win.bindings.keys.help; enabled: help.opened; onActivated: help.close() }
+        Shortcut { sequences: win.bindings.keys.back; enabled: help.opened; onActivated: help.close() }
         Shortcut { sequences: win.bindings.keys.quit; enabled: help.opened; onActivated: win.close() }
         background: Rectangle {
             color: Qt.rgba(theme.background.r, theme.background.g, theme.background.b, 0.95)

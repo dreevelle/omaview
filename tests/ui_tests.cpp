@@ -535,7 +535,7 @@ private slots:
         QVERIFY(write(state + "/bindings.json", R"json({
             "keys": {
                 "left": ["Left", "H"], "down": ["Down", "J"], "up": ["Up", "K"], "right": ["Right", "L"],
-                "grid": ["G"], "help": ["F2"], "nextFile": []
+                "grid": ["G"], "help": ["F2"], "back": ["F3"], "nextFile": []
             },
             "mouse": {"pictureWheel": "files", "middleClick": "nextFile"}
         })json"));
@@ -603,8 +603,26 @@ private slots:
         const auto rows = w->window->property("pictureShortcuts").value<QJSValue>().toVariant().toList();
         QVERIFY(rows.first().toMap().value("keys").toString().contains("Left / H"));
         shot(w.get(), "custom-shortcuts");
-        QTest::keyClick(w->window, Qt::Key_F2);
+        QTest::keyClick(w->window, Qt::Key_F3);
         QTRY_VERIFY(!help->property("visible").toBool());
+
+        auto *info = find<QObject>(w.get(), "info");
+        QTest::keyClick(w->window, Qt::Key_I);
+        QTRY_VERIFY(info->property("opened").toBool());
+        QTest::keyClick(w->window, Qt::Key_Escape);
+        QVERIFY(info->property("opened").toBool());
+        QTest::keyClick(w->window, Qt::Key_F3);
+        QTRY_VERIFY(!info->property("visible").toBool());
+
+        QTest::keyClick(w->window, Qt::Key_G);
+        QTRY_VERIFY(w->window->property("gridShown").toBool());
+        QTest::keyClick(w->window, Qt::Key_F2);
+        QTRY_VERIFY(help->property("opened").toBool());
+        QTest::keyClick(w->window, Qt::Key_F3);
+        QTRY_VERIFY(!help->property("visible").toBool());
+        QVERIFY(w->window->property("gridShown").toBool());
+        QTest::keyClick(w->window, Qt::Key_F3);
+        QTRY_VERIFY(!w->window->property("gridShown").toBool());
         QVERIFY2(w->warnings.isEmpty(), qPrintable(w->warnings.join('\n')));
         close(w);
     }
