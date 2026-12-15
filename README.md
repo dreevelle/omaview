@@ -1,6 +1,6 @@
 # Omaview
 
-Omarchy's picture viewer and media player, listed in the launcher as Media Viewer. Open a photo, a video or a song, or a whole folder, and look at it: the controls along the bottom and the title across the top, or nothing but the picture once Tab puts them away. Step through a folder with the arrows, zoom with the wheel, and watch the clips between the photos in the same window.
+Omarchy's picture viewer and media player, listed in the launcher as Media Viewer. Open a photo, a video or a song, or a whole folder, and look at it: nothing but the picture, with the controls along the bottom and the title across the top only while Tab has brought them in. Step through a folder with the arrows, zoom with the wheel, and watch the clips between the photos in the same window.
 
 ![A photo, with its controls](screenshots/picture.jpg)
 
@@ -12,7 +12,7 @@ Videos and songs get a timeline with preview frames and chapter ticks, subtitles
 
 ![A film with its controls and subtitles](screenshots/overlay.jpg)
 
-With the controls put away, only the picture is left, and a corner says where you are for a moment whenever something changes. The volume, the speed, and what came of a copy, a save or a print show a moment in the middle.
+By default, only the picture is left, and a corner says where you are for a moment whenever something changes. The volume, the speed, and what came of a copy, a save or a print show a moment in the middle.
 
 ![The same film, bare](screenshots/bare.jpg)
 

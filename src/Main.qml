@@ -36,9 +36,9 @@ ApplicationWindow {
 
     readonly property bool rightToLeft: Qt.application.layoutDirection === Qt.RightToLeft
     readonly property bool fullscreen: visibility === Window.FullScreen
-    // The controls show from the start; Tab hides them and brings them back,
-    // and they stay as they were from one file to the next.
-    property bool overlayShown: true
+    // The controls are hidden from the start; Tab brings them in and puts
+    // them away, and they stay as they were from one file to the next.
+    property bool overlayShown: false
     property bool gridShown: false
     readonly property MediaGrid mediaGrid: gridLoader.item as MediaGrid
     // The grid's tiles keep their size from one showing to the next.

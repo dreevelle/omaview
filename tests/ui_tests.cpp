@@ -220,6 +220,9 @@ private slots:
         QVERIFY(QTest::qWaitForWindowActive(w->window));
 
         w->backend->open({m_clip});
+        // The controls are hidden from the start; the picture is all that shows.
+        QVERIFY(!w->window->property("overlayShown").toBool());
+        QVERIFY(!find<QQuickItem>(w.get(), "overlay")->property("item").value<QQuickItem *>());
         QTRY_VERIFY_WITH_TIMEOUT(w->backend->playing(), 10000);
         QTRY_VERIFY_WITH_TIMEOUT(w->backend->position() > 300, 10000);
         QVERIFY(w->backend->hasVideo());
@@ -301,8 +304,8 @@ private slots:
         QVERIFY(w->backend->position() < stepped);
         QVERIFY(stepped - w->backend->position() <= 60);
 
-        // The controls show from the start; Esc puts them away, and Tab
-        // brings them back.
+        // With the controls up, Esc puts them away, and Tab brings
+        // them back and puts them away again.
         auto *overlay = find<QQuickItem>(w.get(), "overlay");
         QTRY_VERIFY(overlay->property("item").value<QQuickItem *>());
         QTRY_COMPARE(overlay->property("item").value<QQuickItem *>()->opacity(), 1.0);
@@ -390,7 +393,10 @@ private slots:
         QTest::keyClick(w->window, Qt::Key_Escape);
         QTRY_VERIFY(!w->window->property("gridShown").toBool());
         // The controls' grid button opens it too, clicked once the controls
-        // are laid out in the window's new shape, so the click lands on it.
+        // are brought in with Tab and laid out in the window's new shape,
+        // so the click lands on it.
+        QTest::keyClick(w->window, Qt::Key_Tab);
+        QTRY_VERIFY(w->window->property("overlayShown").toBool());
         QTRY_VERIFY(w->window->property("sized").toBool() && w->window->property("reshaped").toBool());
         QQuickItem *gridButton = nullptr;
         QTRY_VERIFY([&] {
@@ -834,8 +840,9 @@ private slots:
         w->window->requestActivate();
         QVERIFY(QTest::qWaitForWindowActive(w->window));
 
-        // A photo with its controls, and its card.
+        // A photo with its controls, brought in with Tab, and its card.
         w->backend->open({folder + "/IMG_2041.jpg"});
+        QTest::keyClick(w->window, Qt::Key_Tab);
         auto *view = find<QQuickItem>(w.get(), "pictureView");
         QTRY_VERIFY_WITH_TIMEOUT(view->property("ready").toBool(), 10000);
         QTRY_COMPARE(w->backend->playlistCount(), 9);
@@ -881,6 +888,7 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(!find<QQuickItem>(w.get(), "subtitle")->property("text").toString().isEmpty(), 8000);
         w->backend->pause();
         QTRY_VERIFY_WITH_TIMEOUT(w->backend->currentFrame().isValid(), 5000);
+        QTest::keyClick(w->window, Qt::Key_Tab);
         QTest::qWait(500);
         shot(w.get(), "overlay");
         QTest::keyClick(w->window, Qt::Key_Tab);

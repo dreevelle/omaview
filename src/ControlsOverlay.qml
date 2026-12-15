@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "Format.js" as Format
 
-// The controls, shown from the start and hidden or brought back with Tab: the file across the top and the transport across the
+// The controls, hidden from the start and brought in or put away with Tab: the file across the top and the transport across the
 // bottom, over gradients so they read on any picture. A picture's transport
 // steps, zooms and turns rather than plays.
 Item {
