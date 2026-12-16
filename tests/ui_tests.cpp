@@ -420,8 +420,7 @@ private slots:
         QTest::keyClick(w->window, Qt::Key_Escape);
         QTRY_VERIFY(!w->window->property("gridShown").toBool());
         w->backend->play();
-        // Looping, the end goes back to the start rather than stopping.
-        QTest::keyClick(w->window, Qt::Key_R);
+        // Looping by default, the end goes back to the start rather than stopping.
         QVERIFY(w->backend->looping());
         w->backend->seek(w->backend->duration() - 300);
         QTRY_VERIFY_WITH_TIMEOUT(w->backend->position() < 1000, 10000);

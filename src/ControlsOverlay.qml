@@ -232,7 +232,7 @@ Item {
             }
             Item { Layout.fillWidth: true }
             ControlButton {
-                visible: overlay.medium || backend.looping
+                visible: overlay.medium || !backend.looping
                 icon: "loop"
                 checked: backend.looping
                 onClicked: backend.toggleLoop()
